@@ -1,20 +1,22 @@
 package model;
+import java.io.Serializable;
 import java.time.LocalDate;
-public class Rental {
+public class Rental implements Serializable{
     private int rentalId;
     private String vehicleId;
     private int customerId;
     private LocalDate startDate;
     private LocalDate endDate;
     private double totalCost;
-
-    public Rental(int rentalId, String vehicleId, int customerId, LocalDate startDate, LocalDate endDate, double totalCost) {
+private String rentalStatus;
+    public Rental(int rentalId, String vehicleId, int customerId, LocalDate startDate, LocalDate endDate, double totalCost,String rentalStatus) {
         this.rentalId = rentalId;
         this.vehicleId = vehicleId;
         this.customerId = customerId;
         this.startDate = startDate;
         this.endDate = endDate;
         this.totalCost = totalCost;
+        this.rentalStatus=rentalStatus;
     }
 
     public boolean isValidPeriod() {

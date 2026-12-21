@@ -1,6 +1,7 @@
 package model;
+import java.io.Serializable;
 import java.time.LocalDate;
-public abstract class Vehicle {
+public abstract class Vehicle implements Serializable{
     private String vehicleId;
     private String plateNumber;
     private int branchId;

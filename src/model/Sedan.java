@@ -1,6 +1,8 @@
 package model;
 
-public class Sedan extends Vehicle {
+import java.io.Serializable;
+
+public class Sedan extends Vehicle implements Serializable{
     private int trunkSize;
 
     public Sedan(String vehicleId, String plateNumber, int branchId, double dailyRate, String state, int trunkSize) {

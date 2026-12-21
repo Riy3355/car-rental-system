@@ -1,6 +1,6 @@
 package server;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
 public class ClinetHandeler implements Runnable {
         private Socket clientSocket;
@@ -13,18 +13,18 @@ public class ClinetHandeler implements Runnable {
     @Override
     public void run(){
         try{
-DataInputStream in=new DataInputStream(clientSocket.getInputStream());
-String msg=in.readUTF();
-System.out.println("Client #" + clientNo + " sent: " + msg);
-
-DataOutputStream out=new DataOutputStream(clientSocket.getOutputStream());
-out.writeUTF("Welcome Client #" + clientNo + "! Server got: " + msg);
+ObjectOutputStream out = new ObjectOutputStream(clientSocket.getOutputStream());
+out.flush();
+ObjectInputStream in = new ObjectInputStream(clientSocket.getInputStream());
+Request req=(Request) in.readObject();
+System.out.println("Client #" + clientNo + " action: " + req.getAction());
+Response res=new Response(true,"Server received: " + req.getAction(), null);
+out.writeObject(res);
 out.flush();
 clientSocket.close();
         }catch(Exception e){
    System.out.println("Client #" + clientNo + " error: " + e.getMessage());
         }
-
     }
 
 }

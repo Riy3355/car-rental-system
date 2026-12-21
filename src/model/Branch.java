@@ -1,6 +1,7 @@
 package model;
+import java.io.Serializable;
 import java.time.LocalDate;
-public class Branch {
+public class Branch implements Serializable{
     private int branchId;
     private String name;
     private String city;

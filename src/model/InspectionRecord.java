@@ -1,6 +1,7 @@
 package model;
+import java.io.Serializable;
 import java.time.LocalDate;
-public class InspectionRecord {
+public class InspectionRecord implements Serializable{
     private int recordId;
     private String vehicleId;
     private LocalDate inspectionDate;

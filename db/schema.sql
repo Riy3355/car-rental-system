@@ -43,12 +43,11 @@ CREATE TABLE customer_rentals (
 );
 
 CREATE TABLE inspection_records (
-    inspection_id     INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    vehicle_id        VARCHAR(50) NOT NULL REFERENCES fleet_vehicles(vehicle_id),
-    inspection_date   TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    inspection_result VARCHAR(20) NOT NULL,
-    notes             TEXT,
-    CONSTRAINT chk_inspection_result CHECK (inspection_result IN ('PASS','FAIL','NEEDS_REPAIR'))
+    inspection_id   INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    vehicle_id      VARCHAR(50) NOT NULL REFERENCES fleet_vehicles(vehicle_id),
+    inspection_date DATE        NOT NULL DEFAULT CURRENT_DATE,
+    passed          BOOLEAN     NOT NULL,
+    notes           TEXT
 );
 
 CREATE INDEX idx_rentals_vehicle  ON customer_rentals(vehicle_id);
