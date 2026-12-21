@@ -54,16 +54,3 @@ CREATE INDEX idx_rentals_vehicle  ON customer_rentals(vehicle_id);
 CREATE INDEX idx_rentals_customer ON customer_rentals(customer_id);
 CREATE INDEX idx_vehicles_branch  ON fleet_vehicles(branch_id);
 CREATE INDEX idx_inspections_vehicle ON inspection_records(vehicle_id);
-
--- Seed data
-INSERT INTO branch_locations (name, city) VALUES
-('Main Branch', 'Tripoli'), ('Airport Branch', 'Tripoli'), ('East Branch', 'Benghazi');
-
-INSERT INTO customers (name, license_no, license_expiry) VALUES
-('Ahmed Ali', 'LIC-1001', '2028-05-01'),
-('Sara Omar', 'LIC-1002', '2027-09-15');
-
-INSERT INTO fleet_vehicles (vehicle_id, plate_number, branch_id, vehicle_type, daily_rate, state, trunk_size, seats, is_4wd) VALUES
-('V001', 'LY-1234', 1, 'SEDAN', 40.00, 'AVAILABLE', 450, NULL, NULL),
-('V002', 'LY-5678', 1, 'SUV',   70.00, 'AVAILABLE', NULL, 7, TRUE),
-('V003', 'LY-9012', 2, 'SEDAN', 45.00, 'MAINTENANCE', 500, NULL, NULL);

@@ -35,4 +35,6 @@ private String rentalStatus;
     public void setEndDate(LocalDate endDate) { this.endDate = endDate; }
     public double getTotalCost() { return totalCost; }
     public void setTotalCost(double totalCost) { this.totalCost = totalCost; }
+    public String getRentalStatus() { return rentalStatus; }
+    public void setRentalStatus(String rentalStatus) { this.rentalStatus = rentalStatus; }
 }
