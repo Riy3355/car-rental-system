@@ -81,6 +81,39 @@ public class RentalDAO {
         }
     }
 
+    /**
+     * Atomic JDBC transaction for returning a rented vehicle:
+     * Marks the active rental as COMPLETED and moves the vehicle from RENTED to MAINTENANCE.
+     */
+    public boolean returnVehicleTransaction(String vehicleId) throws SQLException {
+        String updateCarSql =
+            "UPDATE fleet_vehicles SET state = 'MAINTENANCE' WHERE vehicle_id = ? AND state = 'RENTED'";
+        String completeRentalSql =
+            "UPDATE customer_rentals SET rental_status = 'COMPLETED' WHERE vehicle_id = ? AND rental_status = 'ACTIVE'";
+
+        try (Connection c = DBConnection.getConnection()) {
+            c.setAutoCommit(false);
+            try (PreparedStatement psCar = c.prepareStatement(updateCarSql);
+                 PreparedStatement psRental = c.prepareStatement(completeRentalSql)) {
+
+                psCar.setString(1, vehicleId);
+                if (psCar.executeUpdate() != 1) {
+                    c.rollback();
+                    return false;
+                }
+
+                psRental.setString(1, vehicleId);
+                psRental.executeUpdate();
+
+                c.commit();
+                return true;
+            } catch (SQLException ex) {
+                c.rollback();
+                throw ex;
+            }
+        }
+    }
+
     public Rental findById(int id) throws SQLException {
         String sql = SELECT + " WHERE rental_id = ?";
         try (Connection c = DBConnection.getConnection();
