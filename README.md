@@ -22,6 +22,8 @@ A multithreaded Client–Server Java application for multi-branch fleet vehicle 
 car-rental-system/
 ├── db/
 │   └── schema.sql            # PostgreSQL DDL & seed data
+├── docs/
+│   └── uml.jpg               # Team UML Class Diagram
 ├── lib/
 │   └── postgresql-42.7.5.jar # PostgreSQL JDBC driver
 └── src/
@@ -61,70 +63,8 @@ flowchart LR
     S -.-> LOG["ServerLogger (server.log)"]
 ```
 
-### 2. UML Class Diagram (Domain & Inheritance)
-```mermaid
-classDiagram
-    class Vehicle {
-        <<abstract>>
-        -String vehicleId
-        -String plateNumber
-        -int branchId
-        -double dailyRate
-        -String state
-        +isAvailable() boolean
-        +calculateRentalCost(int days) double
-    }
-    class Sedan {
-        -int trunkSize
-    }
-    class SUV {
-        -int seats
-        -boolean is4wd
-    }
-    class Branch {
-        -int branchId
-        -String name
-        -String city
-    }
-    class Customer {
-        -int customerId
-        -String name
-        -String licenseNo
-        -LocalDate licenseExpiry
-        +isLicenseValid(LocalDate onDate) boolean
-    }
-    class Rental {
-        -int rentalId
-        -String vehicleId
-        -int customerId
-        -LocalDate startDate
-        -LocalDate endDate
-        -double totalCost
-        -String rentalStatus
-        +isValidPeriod() boolean
-    }
-    class InspectionRecord {
-        -int recordId
-        -String vehicleId
-        -LocalDate inspectionDate
-        -String notes
-        -boolean passed
-    }
-    class Exception
-    class VehicleNotAvailableException
-    class InvalidRentalPeriodException
-    class DriverLicenseInvalidException
-
-    Vehicle <|-- Sedan
-    Vehicle <|-- SUV
-    Branch "1" --> "*" Vehicle : hosts
-    Vehicle "1" --> "*" Rental : booked in
-    Customer "1" --> "*" Rental : rents
-    Vehicle "1" --> "*" InspectionRecord : inspected by
-    Exception <|-- VehicleNotAvailableException
-    Exception <|-- InvalidRentalPeriodException
-    Exception <|-- DriverLicenseInvalidException
-```
+### 2. UML Class Diagram
+![T11 - Car Rental & Fleet Availability Manager UML Class Diagram](docs/uml.jpg)
 
 ### 3. Database ER Diagram
 ```mermaid
