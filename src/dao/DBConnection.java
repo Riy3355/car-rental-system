@@ -10,10 +10,9 @@ import java.sql.SQLException;
  *   DB_URL, DB_USER, DB_PASSWORD
  */
 public final class DBConnection {
-
-    private static final String URL      = env("DB_URL", "jdbc:postgresql://localhost:5432/car_rental");
-    private static final String USER     = env("DB_USER", "postgres");
-    private static final String PASSWORD = env("DB_PASSWORD", "");
+private static final String URL      = env("DB_URL", "jdbc:postgresql://localhost:5432/car_rental");
+private static final String USER     = env("DB_USER", "postgres");
+private static final String PASSWORD = env("DB_PASSWORD", "3355");
 
     static {
         try {

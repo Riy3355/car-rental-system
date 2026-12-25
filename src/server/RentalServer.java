@@ -1,32 +1,41 @@
-
 package server;
 
-import java.io.DataInputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+import service.BranchService;
+import service.CustomerService;
+import service.FleetService;
 
+public class RentalServer {
+    public static void main(String[] args) {
+        int port = 8000;
 
-public class RentalServer{
-public static void main(String[] args) {
-    int port=8000;
-    try {
+        FleetService fleetService = new FleetService();
+        CustomerService customerService = new CustomerService();
+        BranchService branchService = new BranchService();
+        RequestRouter requestRouter = new RequestRouter(fleetService, customerService, branchService);
+
         ExecutorService pool = Executors.newFixedThreadPool(10);
-        ServerSocket myServer=new ServerSocket(port);
-        System.out.println("server is running in "+ port);
-       int clinetNumber=1;
-    while (true) {
-          Socket clinetServer=myServer.accept();
-            System.out.println("Client #" + clinetNumber + " connected!");
-       
-        ClinetHandeler handeler=new ClinetHandeler(clinetServer,clinetNumber);
-        pool.submit(handeler);
-        clinetNumber++;
-    }
-    } catch (Exception e) {
-        System.out.println(e);
-    }
+        AtomicInteger clientNumber = new AtomicInteger(1);
 
-}
+        try (ServerSocket myServer = new ServerSocket(port)) {
+            ServerLogger.info("Server is running on port " + port);
+
+            while (true) {
+                Socket clientSocket = myServer.accept();
+                int currentNo = clientNumber.getAndIncrement();
+                ServerLogger.info("Client #" + currentNo + " connected!");
+
+                ClinetHandeler handeler = new ClinetHandeler(clientSocket, currentNo, requestRouter);
+                pool.submit(handeler);
+            }
+        } catch (Exception e) {
+            ServerLogger.error("Server error: " + e.getMessage());
+        } finally {
+            pool.shutdown();
+        }
+    }
 }
