@@ -23,7 +23,7 @@ car-rental-system/
 ├── db/
 │   └── schema.sql            # PostgreSQL DDL & seed data
 ├── docs/
-│   └── uml.jpg               # Team UML Class Diagram
+│   └── uml.svg               # Team UML Class Diagram
 ├── lib/
 │   └── postgresql-42.7.5.jar # PostgreSQL JDBC driver
 └── src/
@@ -64,7 +64,7 @@ flowchart LR
 ```
 
 ### 2. UML Class Diagram
-![T11 - Car Rental & Fleet Availability Manager UML Class Diagram](docs/uml.jpg)
+![T11 - Car Rental & Fleet Availability Manager UML Class Diagram](docs/uml.svg)
 
 ### 3. Database ER Diagram
 ```mermaid
